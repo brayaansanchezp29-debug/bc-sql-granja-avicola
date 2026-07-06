@@ -1,0 +1,21 @@
+version: "3.8"
+
+# Este archivo es de referencia, por si en algún momento consigues
+# un equipo compatible con Docker. Mientras tanto, usa Neon.tech
+# (ver README.md) para trabajar con PostgreSQL 16 sin instalar nada.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: granja_avicola_db
+    environment:
+      POSTGRES_USER: bootcamp
+      POSTGRES_PASSWORD: bootcamp
+      POSTGRES_DB: bootcamp_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - granja_pgdata:/var/lib/postgresql/data
+
+volumes:
+  granja_pgdata:
